@@ -1,548 +1,400 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alexandre Romanini, élève ingénieur à l'INSA Rennes</title>
-<meta name="description" content="Élève ingénieur en informatique (option IA) à l'INSA Rennes, je travaille sur des projets d'IA, de réalité virtuelle et d'automatisation. Je cherche un stage de 2 mois entre juillet et septembre 2027.">
+<meta name="description" content="Élève ingénieur en informatique (option IA) à l'INSA Rennes. Projets d'IA, de réalité virtuelle et d'automatisation. Je cherche un stage de 2 mois entre juillet et septembre 2027.">
+<meta name="color-scheme" content="light dark">
 
 <meta property="og:title" content="Alexandre Romanini, élève ingénieur à l'INSA Rennes">
-<meta property="og:description" content="Élève ingénieur en informatique (option IA) à l'INSA Rennes, je travaille sur des projets d'IA, de réalité virtuelle et d'automatisation. Je cherche un stage de 2 mois entre juillet et septembre 2027.">
+<meta property="og:description" content="Élève ingénieur en informatique (option IA) à l'INSA Rennes. Projets d'IA, de réalité virtuelle et d'automatisation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alexandreromanini.github.io">
 
-<!-- Icône de l'onglet : initiales AR sur fond bleu stylo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F4FA8'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='28' fill='%23fff'%3EAR%3C/text%3E%3C/svg%3E">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --paper: #F4F1EA;
-  --ink:   #1C1B19;
-  --soft:  #5D5A53;
-  --faint: #8C877C;
-  --rule:  #DDD7CA;
-  --panel: #E9E4D8;
-  --pen:   #2F4FA8;
+/* ============================================================
+   Matières translucides, ressorts interruptibles, police système.
+   Aucune dépendance : le ressort fait 25 lignes plus bas.
+   ============================================================ */
 
-  --display: "Public Sans", "Helvetica Neue", Arial, sans-serif;
-  --body:    "Public Sans", "Helvetica Neue", Arial, sans-serif;
+:root {
+  --ground:    #f5f5f7;
+  --raised:    #ffffff;
+  --ink:       #1d1d1f;
+  --ink-2:     #5f5f63;
+  --ink-3:     #86868b;
+  --rule:      rgba(0,0,0,.10);
+  --pen:       #2F4FA8;
+  --chrome:    rgba(245,245,247,.72);
+  --sheet:     rgba(255,255,255,.84);
+  --scrim:     rgba(0,0,0,.34);
+  --lift:      0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.18);
+  --lift-deep: 0 2px 6px rgba(0,0,0,.08), 0 -8px 60px -12px rgba(0,0,0,.26);
+  --r:         18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground:    #000000;
+    --raised:    #1c1c1e;
+    --ink:       #f5f5f7;
+    --ink-2:     #a7a7ac;
+    --ink-3:     #8e8e93;
+    --rule:      rgba(255,255,255,.14);
+    --pen:       #7e9cf0;
+    --chrome:    rgba(28,28,30,.70);
+    --sheet:     rgba(32,32,34,.86);
+    --scrim:     rgba(0,0,0,.52);
+    --lift:      0 1px 2px rgba(0,0,0,.5), 0 12px 32px -12px rgba(0,0,0,.8);
+    --lift-deep: 0 2px 6px rgba(0,0,0,.6), 0 -8px 60px -12px rgba(0,0,0,.9);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --chrome: var(--ground); --sheet: var(--raised); }
+  .chrome, .sheet { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
+@media (prefers-contrast: more) {
+  :root { --rule: currentColor; --ink-2: var(--ink); --ink-3: var(--ink); }
+  .chrome, .sheet { border: 1px solid var(--ink); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--ground);
   color: var(--ink);
-  font-family: var(--body);
+  /* Police système : elle embarque déjà son optical sizing et ses tables d'approche. */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-.wrap { width: min(72rem, 100% - 3rem); margin-inline: auto; }
-
+img { max-width: 100%; display: block; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2.5px solid var(--pen); outline-offset: 3px; border-radius: 6px; }
 
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--paper); padding: .5rem .9rem; border: 1px solid var(--ink); }
+.wrap { width: min(100% - 2.5rem, 980px); margin-inline: auto; }
 
-/* ---------- Barre du haut ---------- */
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 99; background: var(--ink); color: var(--ground); padding: .7rem 1.1rem; border-radius: 10px; }
 
-.top {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--rule);
+/* ---------- Typographie : approche et interligne suivent la taille ---------- */
+
+h1, h2, h3 { margin: 0; font-weight: 600; }
+
+.display {
+  font-size: clamp(2.7rem, 7.6vw, 4.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;   /* négative, et d'autant plus que c'est grand */
+  font-weight: 700;
 }
-.top .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 3.75rem;
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.12; letter-spacing: -0.02em; }
+h3 { font-size: 1.25rem; line-height: 1.22; letter-spacing: -0.014em; }
+
+.lede { font-size: clamp(1.0625rem, 1.9vw, 1.28rem); line-height: 1.52; letter-spacing: -0.004em; color: var(--ink-2); }
+
+.eyebrow {
+  font-size: .75rem; font-weight: 600;
+  letter-spacing: .06em;     /* positive : le petit texte a besoin d'air */
+  text-transform: uppercase; color: var(--ink-3);
+  margin: 0;
 }
-.top .name { font-family: var(--display); font-weight: 700; font-size: 1.1rem; text-decoration: none; }
-.top nav { display: flex; gap: 1.75rem; font-size: .9rem; }
-.top nav a { text-decoration: none; color: var(--soft); }
-.top nav a:hover { color: var(--ink); }
+
+/* ---------- Chrome translucide : le contenu passe dessous ---------- */
+
+.chrome {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--chrome);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  /* Pas de filet net : un dégradé là où le contenu croise la barre. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent);
+  padding-bottom: 14px;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .chrome { background: var(--ground); }
+}
+.chrome .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; flex-wrap: wrap; }
+.chrome nav { display: flex; align-items: center; gap: clamp(.9rem, 2.4vw, 1.5rem); font-size: .9rem; }
+/* Cible tactile de 44px minimum, sans gonfler l'espacement visuel. */
+.chrome nav a { color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.chrome nav a:hover { color: var(--ink); }
+.wordmark { font-weight: 600; letter-spacing: -0.014em; text-decoration: none; white-space: nowrap; }
+
+/* ---------- Réponse : le retour est sur l'appui, jamais sur le relâchement ---------- */
+
+.btn, .card, .tool, .chrome nav a, .wordmark { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: .7rem 1.35rem; border-radius: 980px; border: 0;
+  background: var(--ink); color: var(--ground);
+  font: inherit; font-size: .975rem; font-weight: 500;
+  text-decoration: none; cursor: pointer;
+  transition: transform 90ms ease-out, opacity 90ms ease-out;
+}
+.btn:active { transform: scale(.96); opacity: .88; }
+.btn--quiet { background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
 
 /* ---------- En-tête ---------- */
 
-.hero { padding-block: clamp(3.5rem, 9vw, 6.5rem) 0; }
-.hero .wrap:first-child {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 3rem;
-  align-items: end;
-}
+.hero { padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3.5rem); }
+.hero-grid { display: grid; grid-template-columns: 1fr auto; gap: clamp(1.75rem, 5vw, 4rem); align-items: center; }
+@media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } }
 
-h1 {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(3rem, 8.5vw, 6rem);
-  line-height: .95;
-  letter-spacing: -.035em;
-}
-
-.tagline {
-  margin: 1.75rem 0 0;
-  max-width: 52ch;
-  font-size: 1.2rem;
-  color: var(--soft);
-}
-
-.actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; }
-.actions a {
-  text-decoration: none;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 2px;
-  font-weight: 500;
-}
-.actions a:hover { color: var(--pen); border-color: var(--pen); }
-
-/* Pour ta photo : dépose photo.jpg à côté de ce fichier. Sans photo, les initiales s'affichent. */
 .portrait {
-  justify-self: end;
-  width: min(100%, 20rem);
-  aspect-ratio: 4 / 5;
-  background: var(--panel);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  font-family: var(--display);
-  font-size: 4rem;
-  color: var(--faint);
+  width: clamp(150px, 24vw, 230px); aspect-ratio: 4/5; border-radius: 20px;
+  object-fit: cover; object-position: top; box-shadow: var(--lift);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
-.portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.hero h1 { margin-block: .9rem 1rem; }
+.hero .lede { max-width: 46ch; margin: 0 0 1.75rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 
 .facts {
-  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
-  padding: 1.5rem 0;
-  border-block: 1px solid var(--rule);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1rem;
+  margin-top: clamp(2.25rem, 5vw, 3.25rem);
 }
-.facts dt { font-size: .8rem; color: var(--faint); margin-bottom: .25rem; }
-.facts dd { margin: 0; font-size: .98rem; }
-/* SVG plutôt qu'un emoji : les drapeaux emoji s'affichent en « BR » sous Windows */
-.flag { width: 1.4em; height: 1em; vertical-align: -.12em; margin-left: .3em; }
-/* Trait vertical entre les trois colonnes */
-.facts > div + div { border-left: 1px solid var(--rule); padding-left: 1.5rem; }
-/* La recherche de stage ressort parmi les trois infos */
-.facts .seeking { padding-left: 1rem; border-left: 3px solid var(--pen); }
-.facts .seeking dt { color: var(--pen); font-weight: 600; }
-.facts .seeking dd { font-size: 1.1rem; font-weight: 600; }
+@media (max-width: 760px) { .facts { grid-template-columns: 1fr; } }
+.facts > div { background: var(--raised); border-radius: 14px; padding: 1.1rem 1.25rem; box-shadow: var(--lift); }
+.facts dt { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.facts dd { margin: .4rem 0 0; font-weight: 500; letter-spacing: -0.008em; }
+.facts .seeking { background: color-mix(in srgb, var(--pen) 10%, var(--raised)); box-shadow: none; outline: 1px solid color-mix(in srgb, var(--pen) 30%, transparent); }
+.facts .seeking dt { color: var(--pen); }
+.facts .seeking dd { font-size: 1.08rem; font-weight: 600; }
+.flag { width: 1.3em; height: .93em; vertical-align: -.1em; margin-left: .35em; display: inline-block; }
 
 /* ---------- Sections ---------- */
 
-.section { padding-block: clamp(2.5rem, 5vw, 3.75rem); }
-
-.section-head { margin-bottom: 2rem; max-width: 40rem; }
-h2 {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.9rem, 4.2vw, 2.8rem);
-  line-height: 1.05;
-  letter-spacing: -.025em;
-}
-.section-head p { margin: .75rem 0 0; color: var(--soft); }
+section { padding-block: clamp(2.25rem, 5vw, 3.75rem); }
+.sec-head { margin-bottom: clamp(1.25rem, 3vw, 1.85rem); max-width: 46ch; }
+.sec-head .eyebrow { margin-bottom: .5rem; }
+.sec-head p { margin: .6rem 0 0; color: var(--ink-2); }
 
 /* ---------- Projets ---------- */
 
-.work { list-style: none; margin: 0; padding: 0; }
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
 
-.work > li {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
-  padding-block: 2rem;
-  border-top: 1px solid var(--rule);
+.card {
+  display: block; width: 100%; text-align: left;
+  background: var(--raised); border: 0; border-radius: var(--r);
+  padding: 0; overflow: hidden; cursor: pointer;
+  box-shadow: var(--lift); color: inherit; font: inherit;
+  transition: transform 110ms ease-out;
 }
-.work > li:nth-child(even) .visual { order: 2; }
-
-.visual {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-.visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
-/* GIF vertical du jeu : garde ses proportions d'origine au lieu d'être recadré */
-.visual.gif { aspect-ratio: auto; }
-.visual.gif img { width: auto; height: auto; max-width: 100%; max-height: 30rem; }
-figure.visual { margin: 0; gap: .6rem; }
-figure.visual figcaption { font-size: .75rem; color: var(--faint); text-align: center; }
-
-/* Visuel typographique pour les projets sans capture */
-.visual .stand-in {
-  font-family: var(--display);
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  line-height: 1.15;
-  color: var(--soft);
-  text-align: center;
-  padding: 2rem;
-}
-
-.kind { font-size: .8rem; color: var(--faint); margin: 0 0 .5rem; }
-.work h3 {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.6rem, 3.2vw, 2.1rem);
-  line-height: 1.1;
-  letter-spacing: -.02em;
-}
-.work p.story { margin: .9rem 0 0; color: var(--soft); max-width: 40ch; }
-.work .metric { margin: 1rem 0 0; font-size: .9rem; font-weight: 500; }
-.work .stack { margin: .9rem 0 0; font-size: .82rem; color: var(--faint); }
-.badge {
-  display: inline-block;
-  vertical-align: middle;
-  margin-left: .5rem;
-  padding: .2rem .6rem;
-  border: 1px solid var(--pen);
-  border-radius: 999px;
-  font-size: .8rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--pen);
-}
-.open {
-  display: inline-block;
-  margin-top: 1.1rem;
-  font-weight: 500;
-  font-size: .95rem;
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
-  color: var(--pen);
-}
+.card:active { transform: scale(.982); }
+.card-media { aspect-ratio: 16/10; width: 100%; object-fit: cover; object-position: top; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.card-body { padding: 1.15rem 1.3rem 1.35rem; display: flex; flex-direction: column; gap: .55rem; }
+.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
+.card-top .kind { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.badge { font-size: .72rem; font-weight: 600; color: var(--pen); border: 1px solid color-mix(in srgb, var(--pen) 45%, transparent); border-radius: 999px; padding: .15rem .55rem; white-space: nowrap; }
+.card p.story { margin: 0; font-size: .95rem; color: var(--ink-2); }
+.card p.metric { margin: 0; font-size: .9rem; font-weight: 500; color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .15rem; }
+.chips span { font-size: .75rem; padding: .22rem .58rem; border-radius: 7px; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink-2); }
+.card .more { font-size: .9rem; color: var(--pen); font-weight: 500; }
 
 /* ---------- Développés avec l'IA ---------- */
 
-.tools {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-  gap: 2rem;
-}
-.tools li { border-top: 1px solid var(--ink); padding-top: 1rem; }
-.tools .shot {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top left;
-  margin-bottom: 1rem;
-}
-.tools h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em; }
-.tools p { margin: .5rem 0 0; color: var(--soft); font-size: .97rem; }
-.tools .stack { font-size: .82rem; color: var(--faint); }
+.tools { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.tool { background: var(--raised); border-radius: var(--r); overflow: hidden; box-shadow: var(--lift); }
+.tool img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top left; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.tool-body { padding: 1.15rem 1.3rem 1.35rem; display: flex; flex-direction: column; gap: .5rem; }
+.tool p { margin: 0; font-size: .95rem; color: var(--ink-2); }
+.tool .links { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-top: .25rem; }
+.tool .links a { color: var(--pen); font-weight: 500; font-size: .9rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.tool .links a:hover { text-decoration: underline; }
 
-/* ---------- Méthode ---------- */
+/* ---------- Parcours et compétences ---------- */
 
-.principles {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
-}
-.principles h3 { margin: 0 0 .5rem; font-family: var(--display); font-weight: 700; font-size: 1.3rem; letter-spacing: -.01em; }
-.principles p { margin: 0; color: var(--soft); }
-
-/* ---------- Parcours ---------- */
-
-.timeline { list-style: none; margin: 0; padding: 0; }
-.timeline li {
-  display: grid;
-  grid-template-columns: 7rem 15rem 1fr;
-  gap: 1.5rem;
-  padding: 1.1rem 0;
-  border-top: 1px solid var(--rule);
-}
-.timeline .when { color: var(--faint); font-variant-numeric: tabular-nums; }
+.timeline { list-style: none; margin: 0; padding: 0; background: var(--raised); border-radius: var(--r); box-shadow: var(--lift); overflow: hidden; }
+.timeline li { display: grid; grid-template-columns: 5rem 14rem 1fr; gap: 1.25rem; padding: 1.1rem 1.4rem; }
+.timeline li + li { border-top: 1px solid var(--rule); }
+.timeline .when { color: var(--pen); font-variant-numeric: tabular-nums; font-weight: 500; }
 .timeline .what { font-weight: 600; }
-.timeline .detail { color: var(--soft); }
+.timeline .detail { color: var(--ink-2); }
+@media (max-width: 680px) {
+  .timeline li { grid-template-columns: 4.5rem 1fr; gap: .35rem 1rem; }
+  .timeline .detail { grid-column: 2; }
+}
 
-/* ---------- Compétences ---------- */
-
-.skills { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
-.skills dt { font-size: .8rem; color: var(--faint); margin-bottom: .4rem; }
+.skills { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.skills > div { background: var(--raised); border-radius: 14px; padding: 1.1rem 1.25rem; box-shadow: var(--lift); }
+.skills dt { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: .4rem; }
 .skills dd { margin: 0; }
 
 /* ---------- Contact ---------- */
 
-.contact { padding-block: clamp(2.5rem, 5vw, 3.75rem); border-top: 1px solid var(--rule); }
-.contact h2 { max-width: 16ch; }
-.contact .mail {
-  display: inline-block;
-  margin-top: 1.5rem;
-  font-family: var(--display);
-  font-size: clamp(1.3rem, 3.2vw, 2rem);
-  color: var(--pen);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
+.contact { background: var(--raised); border-radius: var(--r); padding: clamp(1.75rem, 5vw, 3rem); box-shadow: var(--lift); }
+.contact h2 { max-width: 18ch; }
+.mail {
+  display: inline-block; margin-top: 1.25rem;
+  font-size: clamp(1.15rem, 3vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em;
+  color: var(--pen); text-underline-offset: 6px; text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
 }
-.contact .others { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; color: var(--soft); }
+.others { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+.others a { color: var(--ink-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.others a:hover { color: var(--ink); }
 
-footer { padding-block: 2rem 3rem; color: var(--faint); font-size: .85rem; }
+footer { padding-block: 2rem 3rem; color: var(--ink-3); font-size: .875rem; }
 
-/* ---------- Petits écrans ---------- */
+/* ---------- Feuille : matière, pas simple fondu ---------- */
 
-@media (max-width: 52rem) {
-  .hero .wrap { grid-template-columns: 1fr; }
-  .portrait { justify-self: start; width: 12rem; }
-  .work > li { grid-template-columns: 1fr; }
-  .work > li:nth-child(even) .visual { order: 0; }
-  .principles { grid-template-columns: 1fr; gap: 1.75rem; }
-  .skills { grid-template-columns: repeat(2, 1fr); }
-  .timeline li { grid-template-columns: 5rem 1fr; }
-  .timeline .detail { grid-column: 2; }
+.scrim { position: fixed; inset: 0; z-index: 40; background: var(--scrim); opacity: 0; pointer-events: none; }
+.scrim.live { pointer-events: auto; }
+
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 41;
+  /* Sur grand écran la feuille reste une feuille : largeur de lecture. */
+  width: min(100%, 680px); margin-inline: auto;
+  max-height: min(88vh, 860px);
+  display: flex; flex-direction: column;
+  background: var(--sheet);
+  backdrop-filter: saturate(180%) blur(30px);
+  -webkit-backdrop-filter: saturate(180%) blur(30px);
+  border-radius: 26px 26px 0 0;
+  box-shadow: var(--lift-deep);
+  transform: translate3d(0, 100%, 0);
+  visibility: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
 }
-
-@media (max-width: 36rem) {
-  .wrap { width: calc(100% - 2rem); }
-  .top nav { gap: 1rem; }
-  .top nav a.optional { display: none; }
-  .facts { grid-template-columns: 1fr; gap: 1rem; }
-  .facts > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
-  .skills { grid-template-columns: 1fr; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sheet { background: var(--raised); }
 }
+.sheet-grip { flex: 0 0 auto; padding: .65rem 1.4rem 1rem; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.sheet-grip:active { cursor: grabbing; }
+.sheet-grip::before { content: ""; display: block; width: 38px; height: 5px; margin: 0 auto .9rem; border-radius: 999px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.sheet-grip .eyebrow { margin-bottom: .35rem; }
+.sheet-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 1.4rem 1.75rem; overscroll-behavior: contain; }
+.sheet-body h4 { margin: 1.4rem 0 .5rem; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.sheet-body p, .sheet-body li { color: var(--ink-2); font-size: .975rem; }
+.sheet-body p { margin: 0 0 .75rem; }
+.sheet-body ul { margin: 0 0 .75rem; padding-left: 1.15rem; }
+.sheet-body li { margin-bottom: .3rem; }
+.sheet-body strong { color: var(--ink); }
+.sheet-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .875em; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: .1em .35em; border-radius: 5px; }
+.sheet-links { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-top: 1.25rem; }
+.sheet-links a { color: var(--pen); font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.sheet-links a:hover { text-decoration: underline; }
+.sheet-close { position: absolute; top: .7rem; right: 1rem; width: 32px; height: 32px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink-2); font-size: 1rem; line-height: 1; cursor: pointer; }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Mouvement réduit : le glissement reste, il est dirigé par le doigt.
+   Plus de ressort ni de rebond, le JS coupe les animations. */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .card { transition: none; }
+  .btn:active, .card:active { transform: none; opacity: .8; }
+}
 </style>
 </head>
-
 <body>
+
 <a class="skip" href="#projets">Aller aux projets</a>
 
-<header class="top">
+<header class="chrome">
   <div class="wrap">
-    <a class="name" href="#">Alexandre Romanini</a>
+    <a class="wordmark" href="#top">Alexandre Romanini</a>
     <nav aria-label="Navigation principale">
       <a href="#projets">Projets</a>
-      <a class="optional" href="#parcours">Parcours</a>
+      <a href="#parcours">Parcours</a>
+      <a href="cv.pdf">CV</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="top">
 
-  <!-- ================= EN-TÊTE ================= -->
   <section class="hero">
     <div class="wrap">
-      <div>
-        <h1>Alexandre<br>Romanini</h1>
-        <p class="tagline">
-          Élève ingénieur en informatique à l'INSA Rennes. Ces derniers mois, j'ai fait
-          jouer un agent à Doodle Jump, parler un humain virtuel en VR, et écrit des
-          scripts qui font mes corvées à ma place.
-        </p>
-        <div class="actions">
-          <a href="cv.pdf">Télécharger le CV</a>
-          <a href="#projets">Voir les projets</a>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">INSA Rennes, cycle ingénieur informatique, option IA</p>
+          <h1 class="display">Alexandre<br>Romanini</h1>
+          <p class="lede">
+            Ces derniers mois, j'ai fait jouer un agent à Doodle Jump, parler un humain
+            virtuel en VR, et écrit des scripts qui font mes corvées à ma place.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="cv.pdf">Télécharger le CV</a>
+            <a class="btn btn--quiet" href="#projets">Voir les projets</a>
+          </div>
         </div>
+        <img class="portrait" src="photo.jpg" alt="Alexandre Romanini" width="230" height="288"
+             onerror="this.style.display='none'">
       </div>
 
-      <div class="portrait">
-        <img src="photo.jpg" alt="Alexandre Romanini" onerror="this.parentNode.textContent = 'AR';">
-      </div>
-    </div>
-
-    <div class="wrap">
       <dl class="facts">
-        <div class="seeking"><dt>Je cherche</dt><dd>Un stage technique de 2 mois, de juillet à septembre 2027</dd></div>
-        <div><dt>Février à Juillet 2027</dt><dd>Mobilité à l'UFSC, au Brésil <svg class="flag" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="2" fill="#009C3B"/><path d="M14 2.5 25.5 10 14 17.5 2.5 10z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/></svg></dd></div>
-        <div><dt>Basé à</dt><dd>Rennes, France</dd></div>
+        <div class="seeking">
+          <dt>Je cherche</dt>
+          <dd>Un stage technique de 2 mois, de juillet à septembre 2027</dd>
+        </div>
+        <div>
+          <dt>Février à juillet 2027</dt>
+          <dd>Mobilité à l'UFSC, au Brésil<svg class="flag" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="2" fill="#009C3B"/><path d="M14 2.5 25.5 10 14 17.5 2.5 10z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/></svg></dd>
+        </div>
+        <div>
+          <dt>Basé à</dt>
+          <dd>Rennes, France</dd>
+        </div>
       </dl>
     </div>
   </section>
 
-  <!-- ================= PROJETS ================= -->
-  <section class="section" id="projets">
+  <section id="projets">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Projets</h2>
-      </div>
-
-      <ol class="work">
-
-        <li>
-          <div class="visual gif">
-            <img src="https://github.com/alexandreromanini/DoodleJumpAgent/raw/main/assets/demo.gif" alt="Le planificateur joue à Doodle Jump" loading="lazy">
-          </div>
-          <div>
-            <p class="kind">Apprentissage par renforcement</p>
-            <h3>Doodle Jump Agent</h3>
-            <p class="story">
-              J'ai branché deux agents sur un Doodle Jump existant sans toucher à ses règles :
-              un planificateur qui simule la physique exacte du jeu, et un agent PPO qui apprend
-              sans la connaître.
-            </p>
-            <p class="metric">101 k de score moyen pour le planificateur, soit environ 9 fois mieux que l'agent PPO</p>
-            <p class="stack">Python, Gymnasium, Stable-Baselines3, PyTorch, NumPy</p>
-            <a class="open" href="https://github.com/alexandreromanini/DoodleJumpAgent">Voir le projet</a>
-          </div>
-        </li>
-
-        <li>
-          <div class="visual">
-            <img src="images/vr.png" alt="Le MetaHuman du projet dans la scène Unreal Engine 5" loading="lazy" style="object-position: top">
-
-          </div>
-          <div>
-            <p class="kind">Réalité virtuelle, projet d'école en équipe de 5</p>
-            <h3>Interactions naturelles par le regard en VR</h3>
-            <p class="story">
-              Un humain virtuel avec qui l'on converse en VR, et dont le regard exprime une
-              personnalité grâce à l'eye-tracking. J'ai intégré le plugin ConvAI pour le lip sync
-              et développé le comportement de regard extraverti.
-            </p>
-            <p class="stack">Unreal Engine 5, Blueprints, MetaHuman, SteamVR</p>
-            <a class="open" href="https://github.com/alexandreromanini/VR-Gaze-Agent">Voir la présentation</a>
-          </div>
-        </li>
-
-        <li>
-          <div class="visual gif">
-            <img src="images/veille.png" alt="Exemple de récapitulatif d'offres de stage généré par la veille automatisée" loading="lazy">
-          </div>
-          <div>
-            <p class="kind">Automatisation, projet perso</p>
-            <h3>Veille automatisée d'offres de stage</h3>
-            <p class="story">
-              Je perdais du temps à rouvrir les mêmes sites, alors un script le fait pour moi.
-              Avant de coder, j'ai lu les robots.txt et les CGU de chaque site, et construit le
-              projet autour d'API officielles. Pour l'instant, la plupart des offres trouvées
-              concernent des stages de fin d'études : l'outil me servira surtout pour ma dernière année.
-            </p>
-            <p class="metric">Récapitulatif hebdomadaire par mail, sans doublons</p>
-            <p class="stack">Python, SQLite, systemd</p>
-            <a class="open" href="https://github.com/alexandreromanini/veille-stages">Voir le projet</a>
-          </div>
-        </li>
-
-        <li>
-          <div class="visual gif">
-            <img src="https://github.com/alexandreromanini/WeightTracking/raw/main/docs/screenshots/accueil.png" alt="Écran d'accueil de l'application : dernière charge, record et 1RM estimé pour chaque exercice" loading="lazy">
-          </div>
-          <div>
-            <p class="kind">Web app (PWA), projet perso</p>
-            <h3>WeightTracking</h3>
-            <p class="story">
-              Je n'arrivais jamais à me souvenir des charges soulevées à la séance précédente,
-              alors j'ai construit une appli de musculation qui les affiche en grand. Elle compare
-              chaque séance à l'historique et signale les nouveaux records.
-            </p>
-            <p class="metric">876 exercices, fonctionne hors ligne, sans compte</p>
-            <p class="stack">React, TypeScript, Dexie (IndexedDB), Tailwind CSS, Vitest</p>
-            <a class="open" href="https://weight-tracking-tau.vercel.app">Essayer l'appli</a>
-            <a class="open" href="https://github.com/alexandreromanini/WeightTracking" style="margin-left: 1.25rem">Voir le projet</a>
-          </div>
-        </li>
-
-        <li>
-          <figure class="visual gif">
-            <img src="images/cxai.png" alt="Un husky classé « loup » à cause de la neige : l'explication montre que le modèle regarde le fond, pas l'animal" loading="lazy">
-            <figcaption>Illustration : Ribeiro et al., « Why Should I Trust You? », 2016</figcaption>
-          </figure>
-          <div>
-            <p class="kind">IA explicable</p>
-            <h3>C-XAI <span class="badge">En cours</span></h3>
-            <p class="story">
-              Expliquer les décisions d'un réseau de neurones à l'aide de concepts
-              compréhensibles par l'humain.
-            </p>
-            <p class="stack">Python, PyTorch</p>
-          </div>
-        </li>
-
-      </ol>
+      <div class="sec-head"><h2>Projets</h2></div>
+      <div class="cards" id="cards"></div>
     </div>
   </section>
 
-  <!-- ================= DÉVELOPPÉS AVEC L'IA ================= -->
-  <section class="section" id="avec-ia">
+  <section id="avec-ia">
     <div class="wrap">
-      <div class="section-head">
+      <div class="sec-head">
         <h2>Développés avec l'IA</h2>
         <p>J'en avais assez de payer des logiciels Windows pour des fonctions basiques, alors je les ai recodés.</p>
       </div>
 
       <ul class="tools">
-        <li>
-          <img class="shot" src="https://github.com/alexandreromanini/PDFManager/raw/main/docs/images/screenshot.png" alt="PDFManager affichant un rapport annoté, avec le panneau d'outils et les miniatures de pages" loading="lazy">
-          <h3>PDFManager</h3>
-          <p>Éditeur PDF gratuit et hors ligne, pensé pour remplacer Acrobat Pro : annotations, signatures numériques, OCR, traduction DeepL et assistant IA local.</p>
-          <p class="stack">Python, PySide6, PyMuPDF, llama.cpp</p>
-          <p>Existe aussi en version Rust, avec un installeur 6× plus léger et un démarrage plus rapide.</p>
-          <a class="open" href="https://github.com/alexandreromanini/PDFManager">Voir le projet</a>
-          <a class="open" href="https://github.com/alexandreromanini/PDFManager-rs" style="margin-left: 1.25rem">Voir la version Rust</a>
+        <li class="tool">
+          <img src="https://github.com/alexandreromanini/PDFManager/raw/main/docs/images/screenshot.png" alt="PDFManager affichant un rapport annoté, avec le panneau d'outils et les miniatures de pages" loading="lazy">
+          <div class="tool-body">
+            <h3>PDFManager</h3>
+            <p>Éditeur PDF gratuit et hors ligne, pensé pour remplacer Acrobat Pro : annotations, signatures numériques, OCR, traduction DeepL et assistant IA local.</p>
+            <p>Existe aussi en version Rust, avec un installeur 6 fois plus léger et un démarrage plus rapide.</p>
+            <div class="chips"><span>Python</span><span>PySide6</span><span>PyMuPDF</span><span>llama.cpp</span></div>
+            <div class="links">
+              <a href="https://github.com/alexandreromanini/PDFManager">Voir le projet</a>
+              <a href="https://github.com/alexandreromanini/PDFManager-rs">Version Rust</a>
+            </div>
+          </div>
         </li>
-        <li>
-          <img class="shot" src="https://github.com/alexandreromanini/CleanLite/raw/main/docs/apercu.png" alt="Page Nettoyeur de CleanLite après une analyse" loading="lazy">
-          <h3>CleanLite</h3>
-          <p>Nettoyeur Windows prudent inspiré de CCleaner, avec une liste blanche stricte des chemins et un mode simulation par défaut.</p>
-          <p class="stack">Python, tkinter, PowerShell</p>
-          <a class="open" href="https://github.com/alexandreromanini/CleanLite">Voir le projet</a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Section « Comment je travaille » retirée pour l'instant
-   ================= MÉTHODE ================= 
-  <section class="section" id="methode">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Comment je travaille</h2>
-      </div>
-
-      <ul class="principles">
-        <li>
-          <h3>Comprendre avant de coder</h3>
-          <p>J'ai analysé la physique de Doodle Jump avant d'écrire le moindre agent, et lu les règles de chaque site avant d'automatiser ma veille.</p>
-        </li>
-        <li>
-          <h3>Prouver que ça marche</h3>
-          <p>Un test rejoue chaque partie frame par frame pour prouver que mes modifications ne changent pas le jeu.</p>
-        </li>
-        <li>
-          <h3>Garder ce qui échoue</h3>
-          <p>Mes README notent aussi ce qui n'a pas marché, et pourquoi : par exemple, l'agent qui imitait le planificateur de Doodle Jump n'a jamais fait mieux que PPO seul.</p>
+        <li class="tool">
+          <img src="https://github.com/alexandreromanini/CleanLite/raw/main/docs/apercu.png" alt="Page Nettoyeur de CleanLite après une analyse" loading="lazy">
+          <div class="tool-body">
+            <h3>CleanLite</h3>
+            <p>Nettoyeur Windows prudent inspiré de CCleaner, avec une liste blanche stricte des chemins et un mode simulation par défaut.</p>
+            <div class="chips"><span>Python</span><span>tkinter</span><span>PowerShell</span></div>
+            <div class="links"><a href="https://github.com/alexandreromanini/CleanLite">Voir le projet</a></div>
+          </div>
         </li>
       </ul>
     </div>
   </section>
 
-  -->
-
-  <!-- ================= PARCOURS ================= -->
-  <section class="section" id="parcours">
+  <section id="parcours">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Parcours</h2>
-      </div>
-
+      <div class="sec-head"><h2>Parcours</h2></div>
       <ol class="timeline">
-        <li><span class="when">2023</span><span class="what">Bac Maths / NSI</span><span class="detail">Option maths expertes, mention très bien.</span></li>
+        <li><span class="when">2023</span><span class="what">Bac Maths et NSI</span><span class="detail">Option maths expertes, mention très bien.</span></li>
         <li><span class="when">2023</span><span class="what">Prépa intégrée ESIR</span><span class="detail">Deux ans de bases scientifiques.</span></li>
         <li><span class="when">2025</span><span class="what">INSA Rennes</span><span class="detail">Cycle ingénieur en informatique, option IA.</span></li>
         <li><span class="when">2027</span><span class="what">UFSC, Brésil</span><span class="detail">Mobilité internationale de février à juin.</span></li>
@@ -550,12 +402,9 @@ footer { padding-block: 2rem 3rem; color: var(--faint); font-size: .85rem; }
     </div>
   </section>
 
-  <!-- ================= COMPÉTENCES ================= -->
-  <section class="section" id="competences">
+  <section id="competences">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Outils du quotidien</h2>
-      </div>
+      <div class="sec-head"><h2>Outils du quotidien</h2></div>
       <dl class="skills">
         <div><dt>Langages</dt><dd>Python, Java, C, C++</dd></div>
         <div><dt>IA</dt><dd>PyTorch, Stable-Baselines3, Gymnasium, NumPy</dd></div>
@@ -565,24 +414,341 @@ footer { padding-block: 2rem 3rem; color: var(--faint); font-size: .85rem; }
     </div>
   </section>
 
-  <!-- ================= CONTACT ================= -->
-  <section class="contact" id="contact">
+  <section id="contact">
     <div class="wrap">
-      <h2>Une offre de stage, une question ?</h2>
-      <a class="mail" href="mailto:alexandreromanini35@protonmail.com">alexandreromanini35@protonmail.com</a>
-      <div class="others">
-        <a href="https://github.com/alexandreromanini">GitHub</a>
-        <a href="https://www.linkedin.com/in/alexandre-romanini-308522364">LinkedIn</a>
-        <a href="cv.pdf">CV (PDF)</a>
+      <div class="contact">
+        <h2>Une offre de stage, une question ?</h2>
+        <a class="mail" href="mailto:alexandreromanini35@protonmail.com">alexandreromanini35@protonmail.com</a>
+        <div class="others">
+          <a href="https://github.com/alexandreromanini">GitHub</a>
+          <a href="https://www.linkedin.com/in/alexandre-romanini-308522364">LinkedIn</a>
+          <a href="cv.pdf">CV (PDF)</a>
+        </div>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer>
-  <div class="wrap">Alexandre Romanini, Rennes, France</div>
-</footer>
+<footer><div class="wrap">Alexandre Romanini, Rennes, France</div></footer>
 
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-titre" aria-hidden="true">
+  <button class="sheet-close" id="sheet-close" aria-label="Fermer">&#10005;</button>
+  <div class="sheet-grip" id="sheet-grip">
+    <p class="eyebrow" id="sheet-kind"></p>
+    <h2 id="sheet-titre"></h2>
+  </div>
+  <div class="sheet-body" id="sheet-body"></div>
+</aside>
+
+<script>
+const PROJETS = [
+  {
+    kind: 'Apprentissage par renforcement',
+    titre: 'Doodle Jump Agent',
+    image: 'https://github.com/alexandreromanini/DoodleJumpAgent/raw/main/assets/demo.gif',
+    story: "J'ai branché deux agents sur un Doodle Jump existant sans toucher à ses règles : un planificateur qui simule la physique exacte du jeu, et un agent PPO qui apprend sans la connaître.",
+    metric: "101 k de score moyen pour le planificateur, environ 9 fois mieux que l'agent PPO",
+    chips: ['Python', 'Gymnasium', 'Stable-Baselines3', 'PyTorch', 'NumPy'],
+    liens: [['Voir le projet', 'https://github.com/alexandreromanini/DoodleJumpAgent']],
+    detail: `
+      <p>Le jeu existait déjà. La contrainte que je me suis donnée : ne pas toucher à ses règles, pour que les deux agents jouent exactement au même jeu qu'un humain.</p>
+      <h4>Deux approches opposées</h4>
+      <ul>
+        <li><strong>Le planificateur</strong> connaît la physique et simule les trajectoires possibles avant de choisir.</li>
+        <li><strong>L'agent PPO</strong> ne sait rien du jeu et apprend par essais et erreurs.</li>
+      </ul>
+      <h4>Résultat</h4>
+      <p>Le planificateur atteint 101 k de score moyen, environ 9 fois mieux que PPO. Connaître la physique vaut plus que beaucoup d'entraînement, au moins à ce budget de calcul.</p>`
+  },
+  {
+    kind: "Réalité virtuelle, projet d'école en équipe de 5",
+    titre: 'Interactions naturelles par le regard en VR',
+    image: 'images/vr.png',
+    story: "Un humain virtuel avec qui l'on converse en VR, et dont le regard exprime une personnalité grâce à l'eye-tracking.",
+    chips: ['Unreal Engine 5', 'Blueprints', 'MetaHuman', 'SteamVR'],
+    liens: [['Voir la présentation', 'https://github.com/alexandreromanini/VR-Gaze-Agent']],
+    detail: `
+      <p>Un humain virtuel avec qui l'on converse en VR, et dont le regard exprime une personnalité grâce à l'eye-tracking.</p>
+      <h4>Ma part dans l'équipe</h4>
+      <ul>
+        <li>Intégration du plugin ConvAI pour le lip sync.</li>
+        <li>Développement du comportement de regard extraverti.</li>
+      </ul>`
+  },
+  {
+    kind: 'Automatisation, projet perso',
+    titre: "Veille automatisée d'offres de stage",
+    image: 'images/veille.png',
+    story: "Je perdais du temps à rouvrir les mêmes sites, alors un script le fait pour moi.",
+    metric: 'Récapitulatif hebdomadaire par mail, sans doublons',
+    chips: ['Python', 'SQLite', 'systemd'],
+    liens: [['Voir le projet', 'https://github.com/alexandreromanini/veille-stages']],
+    detail: `
+      <h4>Ce que j'ai vérifié avant de coder</h4>
+      <p>J'ai lu les <code>robots.txt</code> et les CGU de chaque site visé. Plusieurs interdisent purement et simplement les scripts, ce qui a changé mon plan de départ : le projet s'est construit autour d'API officielles plutôt que sur du scraping.</p>
+      <h4>Sources retenues</h4>
+      <ul>
+        <li><strong>France Travail</strong> : API officielle gratuite.</li>
+        <li><strong>Adzuna</strong> : agrège des sites fermés au scraping direct.</li>
+        <li><strong>Inria et IRISA</strong> : <code>robots.txt</code> entièrement permissif.</li>
+        <li><strong>Greenhouse, Lever</strong> : API JSON publiques, sans clé.</li>
+      </ul>
+      <h4>Sources écartées</h4>
+      <ul>
+        <li><strong>LinkedIn</strong> : accès automatisé explicitement interdit.</li>
+        <li><strong>Indeed</strong> : <code>robots.txt</code> bloquant, API Publisher fermée.</li>
+        <li><strong>Jobteaser</strong> : recherche interdite, 403 hors navigateur.</li>
+        <li><strong>Welcome to the Jungle</strong> : protection anti-bot active.</li>
+      </ul>
+      <h4>Limite connue</h4>
+      <p>Pour l'instant la plupart des offres trouvées concernent des stages de fin d'études. L'outil me servira surtout pour ma dernière année.</p>`
+  },
+  {
+    kind: 'Web app (PWA), projet perso',
+    titre: 'WeightTracking',
+    image: 'https://github.com/alexandreromanini/WeightTracking/raw/main/docs/screenshots/accueil.png',
+    story: "Je n'arrivais jamais à me souvenir des charges soulevées à la séance précédente, alors j'ai construit une appli de musculation qui les affiche en grand.",
+    metric: '876 exercices, fonctionne hors ligne, sans compte',
+    chips: ['React', 'TypeScript', 'Dexie (IndexedDB)', 'Tailwind CSS', 'Vitest'],
+    liens: [
+      ["Essayer l'appli", 'https://weight-tracking-tau.vercel.app'],
+      ['Voir le projet', 'https://github.com/alexandreromanini/WeightTracking']
+    ],
+    detail: `
+      <p>Je n'arrivais jamais à me souvenir des charges soulevées à la séance précédente, alors j'ai construit une appli qui les affiche en grand.</p>
+      <h4>Ce qu'elle fait</h4>
+      <ul>
+        <li>Compare chaque séance à l'historique et signale les nouveaux records.</li>
+        <li>876 exercices référencés.</li>
+        <li>Tout est stocké dans le navigateur : pas de compte, et ça marche hors ligne.</li>
+      </ul>`
+  },
+  {
+    kind: 'IA explicable',
+    titre: 'C-XAI',
+    badge: 'En cours',
+    image: 'images/cxai.png',
+    legende: 'Illustration : Ribeiro et al., « Why Should I Trust You? », 2016',
+    story: "Expliquer les décisions d'un réseau de neurones à l'aide de concepts compréhensibles par l'humain.",
+    chips: ['Python', 'PyTorch'],
+    liens: [],
+    detail: `
+      <p>Expliquer les décisions d'un réseau de neurones à l'aide de concepts compréhensibles par l'humain.</p>
+      <p>L'image de la fiche vient de Ribeiro et al., « Why Should I Trust You? » (2016) : un husky classé « loup » parce que le modèle regarde la neige en fond, pas l'animal.</p>
+      <p><em>Projet en cours.</em></p>`
+  }
+];
+
+/* ---------- Rendu des cartes ---------- */
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+document.getElementById('cards').innerHTML = PROJETS.map((p, i) => `
+  <button class="card" type="button" data-i="${i}" aria-haspopup="dialog">
+    ${p.image ? `<img class="card-media" src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+    <span class="card-body">
+      <span class="card-top">
+        <span class="kind">${esc(p.kind)}</span>
+        ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}
+      </span>
+      <h3>${esc(p.titre)}</h3>
+      <p class="story">${esc(p.story)}</p>
+      ${p.metric ? `<p class="metric">${esc(p.metric)}</p>` : ''}
+      <span class="chips">${p.chips.map((c) => `<span>${esc(c)}</span>`).join('')}</span>
+      <span class="more">Lire la suite</span>
+    </span>
+  </button>`).join('');
+
+/* ============================================================
+   Ressort critique, interruptible, repart toujours de la valeur
+   affichée. Pas de dépendance pour 25 lignes.
+   damping 1 = aucun dépassement, response = temps d'approche en s.
+   ============================================================ */
+
+function spring({ from, to, velocity = 0, damping = 1, response = 0.4, onUpdate, onRest }) {
+  const w = (2 * Math.PI) / response;
+  const k = w * w, c = 2 * damping * w;
+  const s = { x: from, v: velocity, raf: 0 };
+  let last = performance.now();
+  const step = (now) => {
+    const dt = Math.min((now - last) / 1000, 1 / 30);
+    last = now;
+    // Sous-pas fixes : un ressort raide explose si on l'intègre en un seul pas.
+    const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      s.v += (-k * (s.x - to) - c * s.v) * h;
+      s.x += s.v * h;
+    }
+    if (Math.abs(s.x - to) < 0.3 && Math.abs(s.v) < 2) {
+      s.x = to; s.v = 0;
+      onUpdate(s.x); if (onRest) onRest();
+      return;
+    }
+    onUpdate(s.x);
+    s.raf = requestAnimationFrame(step);
+  };
+  s.raf = requestAnimationFrame(step);
+  s.stop = () => cancelAnimationFrame(s.raf);
+  return s;
+}
+
+/* Projection d'élan : où le doigt emmène l'objet s'il décélère seul. */
+function project(velocity, decelerationRate = 0.998) {
+  return (velocity / 1000) * decelerationRate / (1 - decelerationRate);
+}
+
+/* Résistance progressive au-delà d'une borne : jamais de mur sec. */
+function rubberband(overshoot, dimension, constant = 0.55) {
+  return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
+}
+
+/* ============================================================
+   La feuille
+   ============================================================ */
+
+const sheet  = document.getElementById('sheet');
+const scrim  = document.getElementById('scrim');
+const grip   = document.getElementById('sheet-grip');
+const fermer = document.getElementById('sheet-close');
+const sBody  = document.getElementById('sheet-body');
+const sTitre = document.getElementById('sheet-titre');
+const sKind  = document.getElementById('sheet-kind');
+
+const calme = matchMedia('(prefers-reduced-motion: reduce)');
+let y = 0, H = 1, anim = null, ouverte = false, declencheur = null;
+
+function pose(v) {
+  y = v;
+  sheet.style.transform = `translate3d(0, ${v}px, 0)`;
+  // Le scrim suit le doigt en continu, pas seulement à la fin du geste.
+  scrim.style.opacity = String(Math.max(0, Math.min(1, 1 - v / H)));
+}
+
+function anime(vers, velocity) {
+  if (anim) anim.stop();
+  if (calme.matches) { pose(vers); if (vers >= H) finFermeture(); return; }
+  anim = spring({
+    from: y, to: vers, velocity,
+    damping: velocity ? 0.82 : 1,   // du rebond seulement si un élan l'a précédé
+    response: 0.34,
+    onUpdate: pose,
+    onRest: () => { if (vers >= H) finFermeture(); }
+  });
+}
+
+function ouvre(i) {
+  const p = PROJETS[i];
+  sKind.textContent = p.kind;
+  sTitre.textContent = p.badge ? `${p.titre} (${p.badge})` : p.titre;
+  sBody.innerHTML = p.detail
+    + (p.chips.length ? `<div class="chips">${p.chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : '')
+    + (p.liens.length ? `<div class="sheet-links">${p.liens.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</div>` : '');
+  sBody.scrollTop = 0;
+
+  declencheur = document.activeElement;
+  scrim.hidden = false;
+  scrim.classList.add('live');
+  sheet.style.visibility = 'visible';
+  sheet.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  H = sheet.offsetHeight || window.innerHeight;
+  pose(H);
+  ouverte = true;
+  requestAnimationFrame(() => anime(0, 0));
+  fermer.focus({ preventScroll: true });
+}
+
+function ferme(velocity = 0) { if (ouverte) anime(H, velocity); }
+
+function finFermeture() {
+  ouverte = false;
+  sheet.style.visibility = 'hidden';
+  sheet.setAttribute('aria-hidden', 'true');
+  scrim.classList.remove('live');
+  scrim.hidden = true;
+  document.body.style.overflow = '';
+  if (declencheur && declencheur.focus) declencheur.focus({ preventScroll: true });
+}
+
+document.getElementById('cards').addEventListener('click', (e) => {
+  const b = e.target.closest('.card');
+  if (b) ouvre(Number(b.dataset.i));
+});
+fermer.addEventListener('click', () => ferme());
+scrim.addEventListener('click', () => ferme());
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && ouverte) ferme(); });
+addEventListener('resize', () => { if (ouverte) H = sheet.offsetHeight || window.innerHeight; });
+
+/* ---------- Glisser pour fermer : suivi 1:1, élan projeté, interruptible ---------- */
+
+let drag = null;
+
+grip.addEventListener('pointerdown', (e) => {
+  if (!ouverte) return;
+  grip.setPointerCapture(e.pointerId);
+  if (anim) anim.stop();                 // on saisit la feuille en plein vol
+  drag = {
+    debut: e.clientY,
+    depart: y,                           // on repart de la valeur affichée, pas de la cible
+    hist: [{ y: e.clientY, t: performance.now() }]
+  };
+});
+
+grip.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  let v = drag.depart + (e.clientY - drag.debut);
+  if (v < 0) v = -rubberband(-v, H);     // on résiste au-delà du haut au lieu de bloquer
+  pose(v);
+  drag.hist.push({ y: e.clientY, t: performance.now() });
+  if (drag.hist.length > 6) drag.hist.shift();
+});
+
+function finDrag(e) {
+  if (!drag) return;
+  if (grip.hasPointerCapture(e.pointerId)) grip.releasePointerCapture(e.pointerId);
+  const h = drag.hist, a = h[0], b = h[h.length - 1];
+  const dt = (b.t - a.t) / 1000;
+  const velocity = dt > 0.004 ? (b.y - a.y) / dt : 0;   // px/s au relâchement
+  drag = null;
+  // On vise là où le geste allait, pas le point de lâcher.
+  anime(y + project(velocity) > H * 0.35 ? H : 0, velocity);
+}
+grip.addEventListener('pointerup', finDrag);
+grip.addEventListener('pointercancel', finDrag);
+
+/* ---------- Vérification : ouvrir apple.html?selftest ---------- */
+
+if (location.search.includes('selftest')) {
+  const ok = (c, m) => { if (!c) throw new Error('ECHEC : ' + m); console.log('ok,', m); };
+
+  ok(project(0) === 0, 'élan nul, pas de projection');
+  ok(project(1000) > 400, 'un flick de 1000 px/s projette loin');
+  ok(Math.abs(project(-1000) + project(1000)) < 1e-9, 'la projection est symétrique');
+  ok(project(2000) > project(1000), 'plus de vitesse, plus de distance');
+
+  ok(rubberband(0, 800) === 0, 'pas de dépassement, pas de résistance');
+  ok(rubberband(100, 800) < 100, 'au-delà de la borne, on suit moins que le doigt');
+  ok(rubberband(400, 800) / 400 < rubberband(100, 800) / 100, 'la résistance croît avec le dépassement');
+
+  // Aucun caractère qui sent la génération automatique dans le rendu.
+  const texte = document.body.innerText + PROJETS.map((p) => p.detail).join('');
+  ok(!texte.includes('—'), 'aucun tiret cadratin');
+  ok(!texte.includes('·'), 'aucun point médian');
+  ok(!texte.includes('→'), 'aucune flèche');
+
+  let pire = 0;
+  spring({
+    from: 300, to: 0, damping: 1, response: 0.3,
+    onUpdate: (v) => { pire = Math.min(pire, v); },
+    onRest: () => {
+      ok(pire > -0.5, 'amorti critique, aucun dépassement sous zéro');
+      console.log('%cTous les tests passent', 'color:#2d7;font-weight:600');
+    }
+  });
+}
+</script>
 </body>
 </html>
