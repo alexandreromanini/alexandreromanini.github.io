@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alexandre Romanini, élève ingénieur à l'INSA Rennes</title>
-<meta name="description" content="Élève ingénieur en informatique (option IA) à l'INSA Rennes. Projets d'IA, de réalité virtuelle et d'automatisation. Je cherche un stage de 2 mois entre juillet et septembre 2027.">
+<meta name="description" content="Élève ingénieur en informatique (option IA) à l'INSA Rennes. Projets d'IA, de réalité virtuelle, d'automatisation et d'applis web. Je cherche un stage de 2 mois entre juillet et septembre 2027.">
 <meta name="color-scheme" content="light">
 
 <meta property="og:title" content="Alexandre Romanini, élève ingénieur à l'INSA Rennes">
-<meta property="og:description" content="Élève ingénieur en informatique (option IA) à l'INSA Rennes. Projets d'IA, de réalité virtuelle et d'automatisation.">
+<meta property="og:description" content="Élève ingénieur en informatique (option IA) à l'INSA Rennes. Projets d'IA, de réalité virtuelle, d'automatisation et d'applis web.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alexandreromanini.github.io">
 
@@ -307,8 +307,7 @@ footer { padding-block: 2rem 3rem; color: var(--ink-3); font-size: .875rem; }
           <p class="eyebrow">INSA Rennes, cycle ingénieur informatique, option IA</p>
           <h1 class="display">Alexandre<br>Romanini</h1>
           <p class="lede">
-            Ces derniers mois, j'ai fait jouer un agent à Doodle Jump, parler un humain
-            virtuel en VR, et écrit des scripts qui font mes corvées à ma place.
+            Ces derniers mois, j'ai fait jouer un agent à Doodle Jump et parler un humain virtuel en VR. J'ai aussi écrit des scripts qui font mes corvées à ma place.
           </p>
           <div class="hero-actions">
             <a class="btn" href="cv.pdf">Télécharger le CV</a>
@@ -355,8 +354,8 @@ footer { padding-block: 2rem 3rem; color: var(--ink-3); font-size: .875rem; }
           <img src="https://github.com/alexandreromanini/PDFManager/raw/main/docs/images/screenshot.png" alt="PDFManager affichant un rapport annoté, avec le panneau d'outils et les miniatures de pages" loading="lazy">
           <div class="tool-body">
             <h3>PDFManager</h3>
-            <p>Éditeur PDF gratuit et hors ligne, pensé pour remplacer Acrobat Pro : annotations, signatures numériques, OCR, traduction DeepL et assistant IA local.</p>
-            <p>Existe aussi en version Rust, avec un installeur 6 fois plus léger et un démarrage plus rapide.</p>
+            <p>Éditeur PDF gratuit et hors ligne, fait pour remplacer Acrobat Pro. On y trouve les annotations, les signatures numériques, l'OCR, la traduction DeepL et un assistant IA local.</p>
+            <p>Il existe aussi en version Rust, avec un installeur 6 fois plus léger et un démarrage plus rapide.</p>
             <div class="chips"><span>Python</span><span>PySide6</span><span>PyMuPDF</span><span>llama.cpp</span></div>
             <div class="links">
               <a href="https://github.com/alexandreromanini/PDFManager">Voir le projet</a>
@@ -435,12 +434,12 @@ const PROJETS = [
     kind: 'Apprentissage par renforcement',
     titre: 'Doodle Jump Agent',
     image: 'https://github.com/alexandreromanini/DoodleJumpAgent/raw/main/assets/demo.gif',
-    story: "J'ai branché deux agents sur un Doodle Jump existant sans toucher à ses règles : un planificateur qui simule la physique exacte du jeu, et un agent PPO qui apprend sans la connaître.",
+    story: "J'ai branché deux agents sur un Doodle Jump existant sans toucher à ses règles. Le premier est un planificateur qui simule la physique exacte du jeu, le second un agent PPO qui apprend sans la connaître.",
     metric: "101 k de score moyen pour le planificateur, environ 9 fois mieux que l'agent PPO",
     chips: ['Python', 'Gymnasium', 'Stable-Baselines3', 'PyTorch', 'NumPy'],
     liens: [['Voir le projet', 'https://github.com/alexandreromanini/DoodleJumpAgent']],
     detail: `
-      <p>Le jeu existait déjà. La contrainte que je me suis donnée : ne pas toucher à ses règles, pour que les deux agents jouent exactement au même jeu qu'un humain.</p>
+      <p>Le jeu existait déjà. Je me suis interdit de toucher à ses règles, pour que les deux agents jouent exactement au même jeu qu'un humain.</p>
       <h4>Deux approches opposées</h4>
       <ul>
         <li><strong>Le planificateur</strong> connaît la physique et simule les trajectoires possibles avant de choisir.</li>
@@ -460,8 +459,8 @@ const PROJETS = [
       <p>Un humain virtuel avec qui l'on converse en VR, et dont le regard exprime une personnalité grâce à l'eye-tracking.</p>
       <h4>Ma part dans l'équipe</h4>
       <ul>
-        <li>Intégration du plugin ConvAI pour le lip sync.</li>
-        <li>Développement du comportement de regard extraverti.</li>
+        <li>J'ai intégré le plugin ConvAI pour le lip sync.</li>
+        <li>J'ai développé le comportement de regard extraverti.</li>
       </ul>`
   },
   {
@@ -474,20 +473,20 @@ const PROJETS = [
     liens: [['Voir le projet', 'https://github.com/alexandreromanini/veille-stages']],
     detail: `
       <h4>Ce que j'ai vérifié avant de coder</h4>
-      <p>J'ai lu les <code>robots.txt</code> et les CGU de chaque site visé. Plusieurs interdisent purement et simplement les scripts, ce qui a changé mon plan de départ : le projet s'est construit autour d'API officielles plutôt que sur du scraping.</p>
+      <p>J'ai lu les <code>robots.txt</code> et les CGU de chaque site visé. Plusieurs interdisent purement et simplement les scripts, ce qui a changé mon plan de départ. J'ai donc misé sur les API officielles dès qu'il y en avait une.</p>
       <h4>Sources retenues</h4>
       <ul>
-        <li><strong>France Travail</strong> : API officielle gratuite.</li>
-        <li><strong>Adzuna</strong> : agrège des sites fermés au scraping direct.</li>
-        <li><strong>Inria et IRISA</strong> : <code>robots.txt</code> entièrement permissif.</li>
-        <li><strong>Greenhouse, Lever</strong> : API JSON publiques, sans clé.</li>
+        <li><strong>France Travail</strong>, API officielle gratuite.</li>
+        <li><strong>Adzuna</strong>, agrège des sites fermés au scraping direct.</li>
+        <li><strong>Inria et IRISA</strong>, <code>robots.txt</code> entièrement permissif.</li>
+        <li><strong>Greenhouse et Lever</strong>, API JSON publiques, sans clé.</li>
       </ul>
       <h4>Sources écartées</h4>
       <ul>
-        <li><strong>LinkedIn</strong> : accès automatisé explicitement interdit.</li>
-        <li><strong>Indeed</strong> : <code>robots.txt</code> bloquant, API Publisher fermée.</li>
-        <li><strong>Jobteaser</strong> : recherche interdite, 403 hors navigateur.</li>
-        <li><strong>Welcome to the Jungle</strong> : protection anti-bot active.</li>
+        <li><strong>LinkedIn</strong>, accès automatisé explicitement interdit.</li>
+        <li><strong>Indeed</strong>, <code>robots.txt</code> bloquant, API Publisher fermée.</li>
+        <li><strong>Jobteaser</strong>, recherche interdite, 403 hors navigateur.</li>
+        <li><strong>Welcome to the Jungle</strong>, protection anti-bot active.</li>
       </ul>
       <h4>Limite connue</h4>
       <p>Pour l'instant la plupart des offres trouvées concernent des stages de fin d'études. L'outil me servira surtout pour ma dernière année.</p>`
@@ -497,7 +496,7 @@ const PROJETS = [
     titre: 'WeightTracking',
     image: 'https://github.com/alexandreromanini/WeightTracking/raw/main/docs/screenshots/accueil.png',
     story: "Je n'arrivais jamais à me souvenir des charges soulevées à la séance précédente, alors j'ai construit une appli de musculation qui les affiche en grand.",
-    metric: '876 exercices, fonctionne hors ligne, sans compte',
+    metric: '876 exercices, utilisable hors ligne et sans compte',
     chips: ['React', 'TypeScript', 'Dexie (IndexedDB)', 'Tailwind CSS', 'Vitest'],
     liens: [
       ["Essayer l'appli", 'https://weight-tracking-tau.vercel.app'],
@@ -507,9 +506,8 @@ const PROJETS = [
       <p>Je n'arrivais jamais à me souvenir des charges soulevées à la séance précédente, alors j'ai construit une appli qui les affiche en grand.</p>
       <h4>Ce qu'elle fait</h4>
       <ul>
-        <li>Compare chaque séance à l'historique et signale les nouveaux records.</li>
-        <li>876 exercices référencés.</li>
-        <li>Tout est stocké dans le navigateur : pas de compte, et ça marche hors ligne.</li>
+        <li>Propose 876 exercices et compare chaque séance à l'historique pour signaler les nouveaux records.</li>
+        <li>Stocke tout dans le navigateur, donc pas besoin de compte, et ça marche hors ligne.</li>
       </ul>`
   },
   {
@@ -517,12 +515,12 @@ const PROJETS = [
     titre: 'C-XAI',
     badge: 'En cours',
     image: 'images/cxai.png',
-    legende: 'Illustration : Ribeiro et al., « Why Should I Trust You? », 2016',
-    story: "Expliquer les décisions d'un réseau de neurones à l'aide de concepts compréhensibles par l'humain.",
+    legende: 'Illustration de Ribeiro et al., « Why Should I Trust You? », 2016',
+    story: "Je cherche à expliquer les décisions d'un réseau de neurones avec des concepts qu'un humain comprend.",
     chips: ['Python', 'PyTorch'],
     liens: [],
     detail: `
-      <p>Expliquer les décisions d'un réseau de neurones à l'aide de concepts compréhensibles par l'humain.</p>
+      <p>Je cherche à expliquer les décisions d'un réseau de neurones avec des concepts qu'un humain comprend.</p>
       <p>L'image de la fiche vient de Ribeiro et al., « Why Should I Trust You? » (2016) : un husky classé « loup » parce que le modèle regarde la neige en fond, pas l'animal.</p>
       <p><em>Projet en cours.</em></p>`
   }
