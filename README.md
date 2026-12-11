@@ -16,7 +16,7 @@ Vous pouvez me poser des questions sur l'apprentissage par renforcement (PPO), l
 
 | Projet | Description | Stack |
 |---|---|---|
-| [Doodle Jump Agent](https://github.com/alexandreromanini/DoodleJumpAgent) | Un planificateur qui simule la physique exacte du jeu (101 k de moyenne, 23 fois un agent aléatoire), comparé à un agent PPO (12 k), sur un jeu tiers aux règles inchangées | Python, Gymnasium, Stable-Baselines3, PyTorch, NumPy |
+| [Doodle Jump Agent](https://github.com/alexandreromanini/DoodleJumpAgent) | Un planificateur qui simule la physique exacte du jeu (101 k de moyenne, 23 fois le score d'un agent aléatoire), comparé à un agent PPO (12 k), sur un jeu tiers aux règles inchangées | Python, Gymnasium, Stable-Baselines3, PyTorch, NumPy |
 | [Agent virtuel piloté par le regard](https://github.com/alexandreromanini/VR-Gaze-Agent) *(projet d'école, équipe de 5)* | Humain virtuel conversationnel en VR dont le regard, piloté par eye-tracking, exprime une personnalité. J'ai intégré le plugin ConvAI (lip sync) et développé le regard extraverti | Unreal Engine 5, Blueprints, MetaHuman, SteamVR |
 | [Veille automatisée d'offres de stage](https://github.com/alexandreromanini/veille-stages) | Agrégation de plusieurs sources (France Travail, Adzuna, Inria, sites carrières), filtrage, anti-doublons et récapitulatif hebdomadaire par mail | Python, SQLite, systemd |
 | [WeightTracking](https://github.com/alexandreromanini/WeightTracking) | Web app (PWA) de suivi de musculation qui rappelle la dernière charge et signale les records. Elle marche hors ligne, sans compte. [Essayer l'appli](https://weight-tracking-tau.vercel.app) | React, TypeScript, Dexie, Tailwind CSS, Vitest |
