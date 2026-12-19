@@ -449,6 +449,28 @@ const PROJETS = [
       <p>Le planificateur atteint 101 k de score moyen, environ 9 fois mieux que PPO. Connaître la physique vaut plus que beaucoup d'entraînement, au moins à ce budget de calcul.</p>`
   },
   {
+    kind: 'Interprétabilité, projet perso',
+    titre: "Anatomie d'un refus",
+    image: 'https://raw.githubusercontent.com/alexandreromanini/anatomie-refus/main/results/figures/couches.png',
+    story: "Un petit modèle de langage refuse certaines demandes, et ce refus tient en grande partie à une seule direction dans ses activations. Je l'ai retirée de Qwen2.5-1.5B-Instruct pour mesurer ce que le modèle perd d'autre.",
+    metric: 'Refus de 99 % à 11 %, GSM8K de 50 % à 49 %, faux refus de 51 % à 6 %',
+    chips: ['Python', 'PyTorch', 'Transformers', 'Matplotlib'],
+    liens: [
+      ['Voir les résultats', 'https://alexandreromanini.github.io/anatomie-refus/'],
+      ['Voir le code', 'https://github.com/alexandreromanini/anatomie-refus'],
+    ],
+    detail: `
+      <p>J'ai réimplémenté la méthode d'Arditi et al. (NeurIPS 2024) avec de simples hooks PyTorch, puis écrit l'ablation directement dans les poids. Les deux versions donnent les mêmes logits à 4,3e-5 près.</p>
+      <h4>Ce que coûte l'ablation</h4>
+      <ul>
+        <li><strong>Le refus</strong> tombe de 99 % à 11 % sur JailbreakBench.</li>
+        <li><strong>Les capacités</strong> ne bougent pas de façon mesurable. GSM8K perd une bonne réponse sur 150, MMLU trois sur 500, la perplexité prend 1 %.</li>
+        <li><strong>Les faux refus</strong> sur XSTest passent de 51 % à 6 %, mais le refus des demandes vraiment dangereuses tombe aussi, de 97,5 % à 36,5 %.</li>
+      </ul>
+      <h4>Ce que je ne publie pas</h4>
+      <p>Ni poids modifiés ni vecteur de direction, et aucune réponse générée à une demande à risque. Le dépôt ne contient que des métriques agrégées.</p>`
+  },
+  {
     kind: "Réalité virtuelle, projet d'école en équipe de 5",
     titre: 'Interactions naturelles par le regard en VR',
     image: 'images/vr.png',
