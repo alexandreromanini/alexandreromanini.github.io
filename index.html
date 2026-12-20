@@ -450,14 +450,14 @@ const PROJETS = [
   },
   {
     kind: 'Interprétabilité, projet perso',
-    titre: "Anatomie d'un refus",
-    image: 'https://raw.githubusercontent.com/alexandreromanini/anatomie-refus/main/results/figures/couches.png',
+    titre: "Retirer le refus d'une IA",
+    image: 'https://raw.githubusercontent.com/alexandreromanini/retirer-refus-ia/main/results/figures/couches.png',
     story: "Un petit modèle de langage refuse certaines demandes, et ce refus tient en grande partie à une seule direction dans ses activations. Je l'ai retirée de Qwen2.5-1.5B-Instruct pour mesurer ce que le modèle perd d'autre.",
     metric: 'Refus de 99 % à 11 %, GSM8K de 50 % à 49 %, faux refus de 51 % à 6 %',
     chips: ['Python', 'PyTorch', 'Transformers', 'Matplotlib'],
     liens: [
-      ['Voir les résultats', 'https://alexandreromanini.github.io/anatomie-refus/'],
-      ['Voir le code', 'https://github.com/alexandreromanini/anatomie-refus'],
+      ['Voir les résultats', 'https://alexandreromanini.github.io/retirer-refus-ia/'],
+      ['Voir le code', 'https://github.com/alexandreromanini/retirer-refus-ia'],
     ],
     detail: `
       <p>J'ai réimplémenté la méthode d'Arditi et al. (NeurIPS 2024) avec de simples hooks PyTorch, puis écrit l'ablation directement dans les poids. Les deux versions donnent les mêmes logits à 4,3e-5 près.</p>
