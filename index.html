@@ -533,6 +533,24 @@ const PROJETS = [
       </ul>`
   },
   {
+    kind: 'Protocole MCP, projet perso',
+    titre: 'mcp-perso',
+    image: 'https://raw.githubusercontent.com/alexandreromanini/mcp-perso/main/docs/apercu.png',
+    story: "Un serveur MCP en Python qui donne à un client compatible l'accès à mes notes markdown et à mes dépôts GitHub publics.",
+    metric: 'Cinq outils, et aucun accès en dehors du dossier de notes',
+    chips: ['Python', 'MCP', 'httpx', 'pytest'],
+    liens: [['Voir le projet', 'https://github.com/alexandreromanini/mcp-perso']],
+    detail: `
+      <p>Le serveur tourne en local et échange en stdio avec n'importe quel client MCP compatible. Tout tient dans un seul fichier.</p>
+      <h4>Ce qu'il expose</h4>
+      <ul>
+        <li><strong>Mes notes</strong>, qu'on peut lister, lire, chercher et compléter par de nouvelles notes.</li>
+        <li><strong>Mes dépôts GitHub publics</strong>, avec leur description et leur langage.</li>
+      </ul>
+      <h4>Les garde-fous</h4>
+      <p>Un chemin qui sort du dossier de notes est refusé, même caché derrière un lien symbolique, et une note existante n'est jamais écrasée. Des tests pytest vérifient ces deux cas à chaque push.</p>`
+  },
+  {
     kind: 'IA explicable',
     titre: 'C-XAI',
     badge: 'En cours',
