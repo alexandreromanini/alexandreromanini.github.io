@@ -551,6 +551,25 @@ const PROJETS = [
       <p>Un chemin qui sort du dossier de notes est refusé, même caché derrière un lien symbolique, et une note existante n'est jamais écrasée. Des tests pytest vérifient ces deux cas à chaque push.</p>`
   },
   {
+    kind: 'Extension Chrome, projet perso',
+    titre: 'palavra',
+    image: 'https://raw.githubusercontent.com/alexandreromanini/palavra/main/store/1-bulle.png',
+    story: "Une extension pour lire en portugais sur le web. On sélectionne un mot, sa traduction en français s'affiche à côté, et il rejoint une liste à réviser.",
+    metric: "La traduction se fait sur l'ordinateur, aucun mot n'est envoyé à un serveur",
+    chips: ['JavaScript', 'Manifest V3', 'API Translator', 'esbuild'],
+    liens: [['Voir le projet', 'https://github.com/alexandreromanini/palavra']],
+    detail: `
+      <p>Chercher un mot dans un autre onglet coupe la lecture. Ici la traduction s'ouvre dans une bulle, près du passage sélectionné, et se ferme avec Échap.</p>
+      <h4>Ce qu'elle fait</h4>
+      <ul>
+        <li><strong>La bulle</strong> traduit un mot ou une courte expression avec le modèle intégré à Chrome.</li>
+        <li><strong>La liste</strong> garde chaque mot avec sa phrase d'origine et s'exporte en CSV pour Anki.</li>
+        <li><strong>Les flashcards</strong> reviennent après 1, 3, 7 puis 16 jours, selon le système de Leitner.</li>
+      </ul>
+      <h4>Limite connue</h4>
+      <p>Le modèle traduit le mot sans regarder la phrase, donc il se trompe parfois sur un mot isolé. Sélectionner l'expression entière aide souvent.</p>`
+  },
+  {
     kind: 'IA explicable',
     titre: 'C-XAI',
     badge: 'En cours',
