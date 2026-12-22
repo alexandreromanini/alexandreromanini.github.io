@@ -8,7 +8,7 @@ Mon portfolio est en ligne sur [alexandreromanini.github.io](https://alexandrero
 
 ## En ce moment
 
-Je travaille sur C-XAI, un projet qui cherche à expliquer les décisions d'un réseau de neurones avec des concepts qu'un humain comprend. En parallèle, j'apprends le portugais avant de partir au Brésil.
+Je travaille sur C-XAI, un projet qui cherche à expliquer les décisions d'un réseau de neurones avec des concepts qu'un humain comprend. En parallèle, j'apprends le portugais avant de partir au Brésil, et [palavra](https://github.com/alexandreromanini/palavra) doit m'aider à le lire.
 
 Vous pouvez me poser des questions sur l'apprentissage par renforcement (PPO), la planification, Unreal Engine 5 ou l'automatisation avec n8n.
 
@@ -21,6 +21,7 @@ Vous pouvez me poser des questions sur l'apprentissage par renforcement (PPO), l
 | [Agent virtuel piloté par le regard](https://github.com/alexandreromanini/VR-Gaze-Agent) *(projet d'école, équipe de 5)* | Humain virtuel conversationnel en VR dont le regard, piloté par eye-tracking, exprime une personnalité. J'ai intégré le plugin ConvAI (lip sync) et développé le regard extraverti | Unreal Engine 5, Blueprints, MetaHuman, SteamVR |
 | [Veille automatisée d'offres de stage](https://github.com/alexandreromanini/veille-stages) | Agrégation de plusieurs sources (France Travail, Adzuna, Inria, sites carrières), filtrage, anti-doublons et récapitulatif hebdomadaire par mail | Python, SQLite, systemd |
 | [WeightTracking](https://github.com/alexandreromanini/WeightTracking) | Web app (PWA) de suivi de musculation qui rappelle la dernière charge et signale les records. Elle marche hors ligne, sans compte. [Essayer l'appli](https://weight-tracking-tau.vercel.app) | React, TypeScript, Dexie, Tailwind CSS, Vitest |
+| [palavra](https://github.com/alexandreromanini/palavra) | Extension Chrome pour lire en portugais, en vue de ma mobilité au Brésil. Un mot sélectionné s'affiche en français à côté du texte, puis rejoint une liste à réviser avec des flashcards | JavaScript, Manifest V3, API Translator, esbuild |
 | C-XAI *(en cours)* | Expliquer les décisions d'un réseau de neurones avec des concepts qu'un humain comprend | Python, PyTorch |
 
 ## Développés avec l'IA
